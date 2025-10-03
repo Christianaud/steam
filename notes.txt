@@ -1,0 +1,12 @@
+commandes pour creation de table
+php artisan make:migration create_jeux_table --create jeux
+
+php artisan migrate
+
+php artisan migrate --fresh
+php artisan migrate --refresh
+
+
+mettre dans graine
+
+php artisan migrate --seed (en insérant les données)

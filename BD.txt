@@ -1,0 +1,162 @@
+BD1
+Usagers
+-login
+-password
+-admin?
+
+avatar
+
+Commentaires
+
+Notes
+
+BD2
+Groupes (420-4334-RI, Réalité virtuelle, Gr1. annee 2025, prof: Dave, Liste)
+
+Profs
+
+Etudiants
+
+Jeux(titre, description, demoVideo, URL telechargement, categorie ou type)
+
+ÉTAPE 1 : PROPRIÉTÉS (Champs) POUR CHAQUE TABLE
+
+On va diviser ça en deux bases de données logiques (BD1 et BD2) selon ta structure, mais Laravel va tout gérer dans la même base de données physique avec des tables liées.
+
+📦 BD1 : Gestion des Usagers, Commentaires, Notes
+🔹 Table users
+Champ	Type	Détails
+id	BIGINT	Clé primaire, auto-incrément
+login	STRING	Unique
+password	STRING	Crypté avec bcrypt
+is_admin	BOOLEAN	True si admin, false sinon
+avatar	STRING (URL)	Peut être nullable
+created_at	TIMESTAMP	
+updated_at	TIMESTAMP	
+🔹 Table comments
+Champ	Type	Détails
+id	BIGINT	PK, auto-incrément
+user_id	BIGINT	FK vers users
+game_id	BIGINT	FK vers games
+content	TEXT	Texte du commentaire
+created_at	TIMESTAMP	
+updated_at	TIMESTAMP	
+🔹 Table ratings
+Champ	Type	Détails
+id	BIGINT	PK
+user_id	BIGINT	FK vers users
+game_id	BIGINT	FK vers games
+rating	INTEGER	De 1 à 5
+created_at	TIMESTAMP	
+updated_at	TIMESTAMP	
+📦 BD2 : Gestion Scolaire + Jeux
+🔹 Table groups
+Champ	Type	Détails
+id	BIGINT	PK
+code	STRING	ex: "420-4334-RI"
+name	STRING	ex: "Réalité Virtuelle"
+year	INTEGER	ex: 2025
+created_at	TIMESTAMP	
+updated_at	TIMESTAMP	
+🔹 Table professors
+Champ	Type	Détails
+id	BIGINT	PK
+user_id	BIGINT	FK vers users
+created_at	TIMESTAMP	
+updated_at	TIMESTAMP	
+🔹 Table students
+Champ	Type	Détails
+id	BIGINT	PK
+user_id	BIGINT	FK vers users
+group_id	BIGINT	FK vers groups
+created_at	TIMESTAMP	
+updated_at	TIMESTAMP	
+🔹 Table games
+Champ	Type	Détails
+id	BIGINT	PK
+title	STRING	Titre du jeu
+description	TEXT	
+demo_video	STRING	URL vers vidéo (nullable)
+download_url	STRING	URL vers le jeu
+category	STRING	ex: FPS, Puzzle, Simulation
+created_by	BIGINT	FK vers users (auteur principal)
+created_at	TIMESTAMP	
+updated_at	TIMESTAMP	
+✅ ÉTAPE 2 : MODÈLE RELATIONNEL
+
+Voici un schéma texte des relations entre les tables.
+
+[users]
+  ├──< professors (1:1)
+  ├──< students (1:1)
+  ├──< comments (1:N)
+  ├──< ratings (1:N)
+  └──< games.created_by (1:N)
+
+[games]
+  ├──< comments (1:N)
+  ├──< ratings (1:N)
+  └──< game_student (N:M)
+
+[groups]
+  └──< students (1:N)
+       └──< users
+
+[game_student] (table de jonction N:M)
+  ├── game_id
+  └── student_id
+
+[game_professor] (autre table de jonction N:M pour les superviseurs)
+  ├── game_id
+  └── professor_id
+
+✅ TABLES DE JONCTION
+🔹 Table game_student (jeux faits par des étudiants)
+Champ	Type
+id	BIGINT
+game_id	FK → games.id
+student_id	FK → students.id
+role	STRING
+🔹 Table game_professor (jeux encadrés par profs)
+Champ	Type
+id	BIGINT
+game_id	FK → games.id
+professor_id	FK → professors.id
+✅ ÉTAPE 3 : SEEDERS (Résumé des données à insérer)
+🔸 10 Jeux
+
+Avec différentes catégories
+
+Lien de téléchargement fictif
+
+Créés par des étudiants
+
+🔸 2 Groupes
+
+Exemple :
+
+420-4334-RI / Réalité virtuelle / 2025
+
+420-2345-PO / Programmation orientée objet / 2025
+
+🔸 10 Étudiants
+
+Répartis dans les 2 groupes
+
+🔸 2 Profs
+
+Liés à des groupes (optionnel)
+
+Peuvent être superviseurs de jeux
+
+🔸 2 Usagers
+
+1 admin
+
+1 non-admin
+
+🔸 Données de jonction
+
+Chaque jeu a plusieurs étudiants
+
+Certains jeux ont un prof superviseur
