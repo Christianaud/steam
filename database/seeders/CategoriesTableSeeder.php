@@ -13,9 +13,23 @@ class CategoriesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $categories = ['RPG', 'FPS', 'Puzzle', 'Simulation'];
-        foreach ($categories as $name) {
-            Category::create(['nom' => $name]);
+        $categories = [
+            'FPS',
+            'RPG',
+            'Hack and slash',
+            'MOBA',
+            'MMORPG',
+            'Solo',
+            'Multijoueur',
+            'Coopératif',
+        ];
+
+        foreach ($categories as $categorie) {
+            DB::table('categories')->insert([
+                'nom' => $categorie,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
         }
     }
 }

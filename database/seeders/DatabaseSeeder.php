@@ -21,14 +21,20 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $this->call(UsersTableSeeder::class);
-        $this->call(CommentairesTableSeeder::class);
-        $this->call(GroupsTableSeeder::class);
-        $this->call(ProfsTableSeeder::class);
-        $this->call(JeuxTableSeeder::class);
-        $this->call(JeuxProfsTableSeeder::class);
-        $this->call(JeuxStudentsTableSeeder::class);
-        $this->call(NotesTableSeeder::class);
-        $this->call(StudentsTableSeeder::class);
+        $this->call([
+        UsagersTableSeeder::class,
+        ProfsTableSeeder::class,
+        GroupesTableSeeder::class,
+        EtudiantsTableSeeder::class,
+        TypesTableSeeder::class,
+        CategoriesTableSeeder::class,
+        JeuxTableSeeder::class, 
+        CategoriesJeuxTableSeeder::class,
+        JeuxProfsTableSeeder::class,
+        JeuxEtudiantsTableSeeder::class,
+        MediasTableSeeder::class,
+        CommentairesTableSeeder::class, 
+        NotesTableSeeder::class,
+    ]);
     }
 }

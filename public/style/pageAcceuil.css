@@ -1,3 +1,12 @@
+/* Enhanced futuristic styling */
+:root {
+	--glow-primary: rgba(56, 189, 248, 0.7);
+	--glow-secondary: rgba(94, 234, 212, 0.6);
+	--neon-pink: rgba(236, 72, 153, 0.8);
+	--neon-blue: rgba(59, 130, 246, 0.8);
+	--neon-green: rgba(16, 185, 129, 0.8);
+}
+
 body {
   	display: flex;
   	flex-direction: column;
@@ -9,13 +18,33 @@ body {
 
 header {
     width: 100%; /* largeur de la fenêtre */
-    font-size: 60px;
+    font-size: 80px;
     font-weight: bold;
-    background-color:rgba(16, 185, 129, 0.8);
     text-align: center;
     padding: 20px 0; /* espace vertical */
     margin: 0; /* élimine tout décalage par défaut */
     box-sizing: border-box;
+	text-transform: uppercase;
+	background-image: linear-gradient(
+      	-225deg,
+		#fff,
+    	var(--neon-blue) 100%
+    );
+    background-size: 200% auto;
+    color: #fff;
+    background-clip: text;
+    text-fill-color: transparent;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: textclip 3s linear infinite;
+    display: inline-block;
+}
+
+@keyframes textclip {
+  to {
+    background-position: 200% center;
+  }
 }
 
 nav {
@@ -32,6 +61,7 @@ article {
 
 footer {
   flex-shrink: 0; /* Footer reste fixe en bas */
+  background-color: rgba(7, 159, 247, 0.62);
 }
 
     @keyframes gradientTextMove {
@@ -47,13 +77,7 @@ footer {
     }
 
     /* Enhanced futuristic styling */
-:root {
-	--glow-primary: rgba(56, 189, 248, 0.7);
-	--glow-secondary: rgba(94, 234, 212, 0.6);
-	--neon-pink: rgba(236, 72, 153, 0.8);
-	--neon-blue: rgba(59, 130, 246, 0.8);
-	--neon-green: rgba(16, 185, 129, 0.8);
-}
+
 
 /* Background grid effect */
 body::before {

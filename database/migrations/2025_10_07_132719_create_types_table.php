@@ -11,10 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('jeux_profs', function (Blueprint $table) {
+        Schema::create('types', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('jeux_id')->constrained('jeux')->onDelete('cascade');
-            $table->foreignId('professor_id')->constrained('profs')->onDelete('cascade');
+            $table->string('nom');
             $table->timestamps();
         });
     }
@@ -24,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('jeux_profs');
+        Schema::dropIfExists('types');
     }
 };

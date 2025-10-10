@@ -11,8 +11,8 @@
 			@foreach($jeux as $jeu)
 				<div class="carousel-card">
 					<div class="card-image-container">
-						<img src="{{ $jeu->image }}" alt="{{ $jeu->titre }}" class="card-image">
-						<div class="game-type-badge">sport</div>
+						<img src="{{ asset($jeu->$medias?->imagePrincipal) }}" alt="{{ $jeu->titre }}" class="card-image">
+						<div class="game-type-badge">{{ $jeu->types?->nom}}</div>
 					</div>
 					<div class="card-content">
 						<h3 class="card-title text-xl font-bold text-cyan-400">{{ $jeu->titre }}</h3>
@@ -28,11 +28,11 @@
 							</div>
 						</div>
 					</div>
+					
 					<div class="tech-details">
-						<div class="tech-tag">Simulation</div>
-						<div class="tech-tag">Jeu Solo</div>
-						<div class="tech-tag">Multijoueur</div>
-						<div class="tech-tag">JcJ</div>
+						@foreach ($jeu->categories as $categorie)
+							<div class="tech-tag">{{ $categorie->nom}}</div>
+						@endforeach
 						<div class="tech-tag">+</div>
 					</div>
 				</div>

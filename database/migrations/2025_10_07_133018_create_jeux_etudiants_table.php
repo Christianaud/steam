@@ -11,11 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('notes', function (Blueprint $table) {
+        Schema::create('jeux_profs', function (Blueprint $table) {
             $table->id();
-             $table->foreignId('usager_id')->constrained()->onDelete('cascade');
-            $table->foreignId('jeux_id')->constrained('jeux')->onDelete('cascade');
-            $table->unsignedTinyInteger('rating'); // de 1 à 5
+            $table->foreignId('jeu_id')->constrained('jeux')->onDelete('cascade');
+            $table->foreignId('prof_id')->constrained('profs')->onDelete('cascade');
             $table->timestamps();
         });
     }
@@ -25,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('notes');
+        Schema::dropIfExists('jeux_profs');
     }
 };

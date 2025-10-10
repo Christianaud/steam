@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('profs', function (Blueprint $table) {
             $table->id();
+            $table->string('nom');
+            $table->string('prenom');
             $table->foreignId('usager_id')->constrained('usagers')->onDelete('cascade');
             $table->timestamps();
         });

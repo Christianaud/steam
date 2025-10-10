@@ -14,12 +14,10 @@ return new class extends Migration
         Schema::create('jeux', function (Blueprint $table) {
             $table->id();
             $table->string('titre');
-            $table->text('description');
-            $table->text('dateSortie');
-            $table->string('demo_video')->nullable();
-            $table->string('image');
-            $table->string('url_telechargement');
-            $table->foreignId('created_by')->constrained('usagers')->onDelete('cascade');
+            $table->text('description'); 
+            $table->string('dateSortie');
+            $table->string('url_telechargement'); // Lien de téléchargement
+            $table->foreignId('type_id')->constrained('types')->onDelete('cascade');
             $table->timestamps();
         });
     }

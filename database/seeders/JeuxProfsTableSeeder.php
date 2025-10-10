@@ -13,6 +13,19 @@ class JeuxProfsTableSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        DB::table('jeux_profs')->insert([
+            [
+                'jeu_id' => 1,
+                'prof_id' => 1,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'jeu_id' => 2,
+                'prof_id' => 2,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
     }
 }

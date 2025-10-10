@@ -13,6 +13,21 @@ class NotesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        DB::table('notes')->insert([
+            [
+                'usager_id' => 4, // Jean
+                'jeu_id' => 1,
+                'note' => 5,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'usager_id' => 5, // Sophie
+                'jeu_id' => 2,
+                'note' => 4,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
     }
 }

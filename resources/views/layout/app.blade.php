@@ -56,7 +56,7 @@
 @yield('contenu')
 
 
-    <footer style="background-color:#1a1a1a; color:#ccc; padding:40px 20px; font-family:'Segoe UI', sans-serif;">
+    <footer style=" padding:40px 20px; font-family:'Segoe UI', sans-serif;">
   <div style="max-width:1200px; margin:auto; display:flex; flex-wrap:wrap; justify-content:space-between;">
     
     <!-- Logo et slogan -->
