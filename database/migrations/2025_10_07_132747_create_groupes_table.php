@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('groupes', function (Blueprint $table) {
             $table->id();
-            $table->string('code'); // ex: 420-4334-RI
-            $table->string('nom'); // ex: Réalité virtuelle
-            $table->string('session'); // ex: Gr1. année 2025
-            $table->foreignId('prof_id')->constrained('profs')->onDelete('cascade');
+            $table->string('code'); //  420-434-RI
+            $table->string('nom'); //  Réalité virtuelle
+            $table->string('session'); //  Gr1. année 2025
+            $table->foreignId('prof_id')->nullable()->constrained('profs')->nullOnDelete();
             $table->timestamps();
         });
     }

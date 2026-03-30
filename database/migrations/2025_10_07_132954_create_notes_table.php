@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('notes', function (Blueprint $table) {
             $table->id();
-            $table->tinyInteger('note'); // 1 à 10 par exemple
-            $table->foreignId('usager_id')->constrained('usagers')->onDelete('cascade');
-            $table->foreignId('jeu_id')->constrained('jeux')->onDelete('cascade');
+            $table->tinyInteger('note'); // 0 à 100 par exemple
+            $table->foreignId('prof_id')->nullable()->constrained('profs')->nullOnDelete();
+            $table->foreignId('jeu_id')->constrained('jeux');
             $table->timestamps();
         });
     }

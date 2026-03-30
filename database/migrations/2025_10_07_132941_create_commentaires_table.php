@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('commentaires', function (Blueprint $table) {
             $table->id();
             $table->text('contenu');
-            $table->foreignId('usager_id')->constrained('usagers')->onDelete('cascade');
-            $table->foreignId('jeu_id')->constrained('jeux')->onDelete('cascade');
+            $table->integer('satisfactionEtoile');
+            $table->foreignId('usager_id')->constrained('usagers');
+            $table->foreignId('jeu_id')->constrained('jeux');
             $table->timestamps();
         });
     }

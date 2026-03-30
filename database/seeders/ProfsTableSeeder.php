@@ -14,27 +14,11 @@ class ProfsTableSeeder extends Seeder
     public function run(): void
     {
         DB::table('profs')->insert([
-            [
-                'nom' => 'Durand',
-                'prenom' => 'Alice',
-                'usager_id' => 1,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'nom' => 'Dave',
-                'prenom' => 'Smith',
-                'usager_id' => 2, // prof_dave
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'nom' => 'Marie',
-                'prenom' => 'Dupont',
-                'usager_id' => 3, // prof_marie
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
+        [ 'nom' => 'Smith', 'prenom' => 'Dave', 'created_at' => now(), 'updated_at' => now()],
+        [ 'nom' => 'Dupont', 'prenom' => 'Marie', 'created_at' => now(), 'updated_at' => now()],
+        [ 'nom' => 'Rioux', 'prenom' => 'Maxime', 'created_at' => now(), 'updated_at' => now()],
+        [ 'nom' => 'Brouillette', 'prenom' => 'David', 'created_at' => now(), 'updated_at' => now()],
+        [ 'nom' => 'Faucher', 'prenom' => 'Maxime', 'created_at' => now(), 'updated_at' => now()],
         ]);
     }
 }

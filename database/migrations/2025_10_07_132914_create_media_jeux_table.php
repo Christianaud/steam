@@ -18,9 +18,10 @@ return new class extends Migration
             $table->string('image2');
             $table->string('image3');
             $table->string('image4');
+            $table->string('image5');
             $table->text('demoVideo');
             $table->string('logoJeu');
-            $table->foreignId('jeu_id')->constrained('jeux')->onDelete('cascade');
+            $table->foreignId('jeu_id')->constrained('jeux');
             $table->timestamps();
         });
     }

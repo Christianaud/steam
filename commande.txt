@@ -1,0 +1,32 @@
+php artisan serve // faire marcher le projet
+
+php artisan make:migration create_films_table --create films // creation de tables nomFichier nomTable
+
+php artisan migrate //il cree les tables
+
+php artisan migrate:refresh
+
+php artisan migrate:refresh --seed // insertion de donnés
+
+php artisan make:seeder CategoriesTableSeeder // creation de code pour mettre les seeds ou données
+
+php artisan make:request JeuRequest
+
+
+
+
+2 routes
+AJOUTER
+csrf est le token el meme name
+
+test 
+$jeu = new Jeux($request->all());
+$jeu->save();
+
+// ajout avec foreign key prof
+$prof = Profs::orderBy('nom')->get();
+
+//ajout de relation 
+
+
+

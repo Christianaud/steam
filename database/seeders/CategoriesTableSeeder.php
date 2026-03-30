@@ -14,14 +14,22 @@ class CategoriesTableSeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            'FPS',
-            'RPG',
-            'Hack and slash',
-            'MOBA',
-            'MMORPG',
-            'Solo',
-            'Multijoueur',
-            'Coopératif',
+            'AAA',
+            'Indépendant',
+            'Educatif',
+            'Casual',
+            'Hardcore',
+            'Arcade',
+            'Serious Game',
+            'Familial',
+            'Jeux de société',
+            'Jeux de cartes',
+            'Jeux de dés',
+            'Jeux de figurines',
+            'Jeux de papier et de crayon',
+            'Jeux de tuiles',
+            'Jeux occasionnels',
+            'Mini-jeux'
         ];
 
         foreach ($categories as $categorie) {

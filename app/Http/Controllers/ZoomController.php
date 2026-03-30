@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Jeu;
 use Illuminate\Http\Request;
 
 class ZoomController extends Controller
@@ -11,8 +11,7 @@ class ZoomController extends Controller
      */
     public function index()
     {
-        //faire le select * from jeux;
-        return View('jeux.pageZoom');//dossier.fichier 
+        
     }
 
     /**
@@ -34,9 +33,9 @@ class ZoomController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Jeu $jeu)
     {
-        //
+        return view('jeux.zoom', compact('jeu'));
     }
 
     /**

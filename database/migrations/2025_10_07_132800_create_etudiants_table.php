@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('nom');
             $table->string('prenom');
-            $table->foreignId('usager_id')->constrained('usagers')->onDelete('cascade');
-            $table->foreignId('groupe_id')->nullable()->constrained('groupes')->onDelete('set null');
+            $table->foreignId('groupe_id')->nullable()->constrained('groupes');
+            $table->unsignedBigInteger('usager_id')->nullable();
             $table->timestamps();
         });
     }

@@ -15,9 +15,11 @@ return new class extends Migration
             $table->id();
             $table->string('titre');
             $table->text('description'); 
-            $table->string('dateSortie');
+            $table->date('dateSortie');
             $table->string('url_telechargement'); // Lien de téléchargement
-            $table->foreignId('type_id')->constrained('types')->onDelete('cascade');
+            $table->integer('download_count')->default(0);
+            $table->foreignId('type_id')->nullable()->constrained('types')->nullOnDelete();
+            $table->foreignId('groupe_id')->nullable()->constrained('groupes')->nullOnDelete();
             $table->timestamps();
         });
     }

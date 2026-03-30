@@ -14,45 +14,35 @@ class TypesTableSeeder extends Seeder
     public function run(): void
     {
         $types = [
-            'Jeux de société',//0
-            'Jeux de cartes',//1
-            'Jeux de dés',//2
-            'Jeux de figurines',//3
-            'Jeux de papier et de crayon',//4
-            'Jeux de tuiles',//5
-            'Jeux de rôle',//6
-            'Jeux d’adresse',//7
-            'Jeux de stratégie',//8
-            'Jeux de deck-building',//9
-            'Jeux de société allemands',//10
-            'Jeux de société américains',//11
-            'Jeux coopératifs',//12
-
-            'Jeux d’action-aventure',//13
-            'Jeux d’aventure',//14
-            'Jeux d’évasion',//15
-            'Jeux de combat',//16
-            'Jeux de tir à la première personne',//17
-            'Jeux de tir à la troisième personne',//18
-            'Jeux d’arène de combat en ligne multijoueur',//19
-            'Jeux de plateforme',//20
-            'Jeux de stratégie en temps réel',//21
-            'Jeux de rythme',//22
-            'Jeux vidéo de rôle',//23
-            'Jeux de simulation',//24
-            'Jeux sportifs',//25
-            'Jeux occasionnels',//26
-            'Jeux par navigateur',//27
-            'Mini-jeux',//28
-            'Jeux de réalité alternative',//29
+            ['nom' => 'Jeux de rôle'],
+            ['nom' => 'Jeux d’adresse'],
+            ['nom' => 'Jeux de stratégie'],
+            ['nom' => 'Jeux de deck-building'],
+            ['nom' => 'Jeux d’action-aventure'],
+            ['nom' => 'Jeux d’aventure'],
+            ['nom' => 'Jeux de combat'],
+            ['nom' => 'Jeux de tir à la première personne'],
+            ['nom' => 'Jeux de tir à la troisième personne'],
+            ['nom' => 'Jeux d’arène de combat en ligne multijoueur'],
+            ['nom' => 'Jeux de plateforme'],
+            ['nom' => 'Jeux de stratégie en temps réel'],
+            ['nom' => 'Jeux de rythme'],
+            ['nom' => 'Jeux vidéo de rôle'],
+            ['nom' => 'Jeux de simulation'],
+            ['nom' => 'Jeux sportifs'],
+            ['nom' => 'Action'],
+            ['nom' => 'Aventure'],
+            ['nom' => 'FPS'],
+            ['nom' => 'TPS'],
+            ['nom' => 'MOBA'],
+            ['nom' => 'Stratégie'],
+            ['nom' => 'Rogue-like'],
+            ['nom' => 'Infiltration'],
+            ['nom' => 'Puzzle'],
+            ['nom' => 'Sandbox'],
+            ['nom' => 'MMORPG'],
         ];
 
-        foreach ($types as $type) {
-            DB::table('types')->insert([
-                'nom' => $type,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-        }
+        DB::table('types')->insert($types);
     }
 }
