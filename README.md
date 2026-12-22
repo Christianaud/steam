@@ -5,15 +5,16 @@ ConnectU
 ![Demo](docs/demo.gif)
 
 ## Features
-- [Verb + what the user can do]
+- Authentication, connection, reset password through an email link
+- Matching, send a match request
+- Edit personnal information and interests via profil's page
+- View an affinity percentage
 
 ## Tech Stack
-[Language, framework, APIs]
-
-## Getting Started
-1. Clone the repository: `git clone [url]`
-2. Install dependencies: `[command]`
-3. Run the project: `[command]`
+- **Backend:** PHP, Laravel
+- **Frontend:** Livewire, HTML, CSS, Bootstrap
+- **Email service:** Brevo
+- **Database:** MySQL, SQLite
 
 ## Technical Challenge
 **Problem:** [...]
@@ -21,7 +22,7 @@ ConnectU
 **Solution:** [...]
 
 ## What I Learned
-- [...]
+- 
 
 ## Future Improvements
 - [...]
